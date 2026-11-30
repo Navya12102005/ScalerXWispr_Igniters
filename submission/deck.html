@@ -20,7 +20,7 @@ table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4}td,th{t
 <p style="font-size:26px;max-width:1000px">A voice-based tool for ASHA workers. The ASHA describes a home visit in Hindi, the app writes it down, checks it against danger signs in pregnancy and newborn care, and tells her if the woman or baby needs to be referred today.</p>
 <p class="quote">"Sunita, aath mahine ki garbhwati hain, do din se sar mein tez dard hai aur pairon mein sujan hai."</p>
 <p>For this sentence the app asks whether BP was measured, reads the record back, and gives a red flag: refer to the PHC today, call the ANM.</p>
-<div class="foot">aawaaz-health.vercel.app</div></section>
+<div class="foot">Team Invincible · aawaaz-health.vercel.app</div></section>
 
 <section class="s"><div class="sec">1. Problem</div>
 <h2>ASHAs are the first health contact for most rural pregnant women, but the way they record visits makes it easy to miss danger signs.</h2>
@@ -46,20 +46,20 @@ table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4}td,th{t
 <div class="side"><h3>Why voice and not a better form</h3>
 <p>Speaking needs no reading or typing. Her hands stay free. It takes seconds. ASHAs already report to ANMs by talking, so there is very little to learn.</p>
 <h3 style="margin-top:22px">Rough time comparison</h3>
-<p>Paper register: around 4 minutes per visit. Aawaaz: around 40 seconds. These are my estimates; I will measure them properly in the pilot.</p></div></div>
+<p>Paper register: around 4 minutes per visit. Aawaaz: around 40 seconds. These are our estimates; we will measure them properly in the pilot.</p></div></div>
 <div class="n">3</div></section>
 
 <section class="s"><div class="sec">Prototype</div>
-<h2>What I have built so far</h2>
+<h2>What we have built so far</h2>
 <div class="cols small"><div>
 <ul><li>Voice input and spoken replies in Hindi and English, using the speech features already in Chrome</li>
-<li>A Hindi/Hinglish extractor I wrote that handles Devanagari, spoken numbers and negation</li>
+<li>A Hindi/Hinglish extractor we wrote that handles Devanagari, spoken numbers and negation</li>
 <li>12 danger-sign rules: 9 for pregnancy and 3 for newborns, each with a Hindi and English reason</li>
 <li>Read-back, one follow-up question, and confirmation by voice</li>
 <li>Login for ASHA, ANM and doctor (demo OTP), and an ANM dashboard by village</li>
 <li>Built-in test screen that runs all test sentences in one tap</li></ul></div>
 <div class="side"><h3>Testing</h3>
-<p>I wrote 15 test sentences covering red, amber and green cases, newborn cases and one unclear recording. All 15 give the expected result on the app's test screen.</p>
+<p>We wrote 15 test sentences covering red, amber and green cases, newborn cases and one unclear recording. All 15 give the expected result on the app's test screen.</p>
 <p>These were typed, not spoken by ASHAs. Testing with real voice recordings in different accents is the next step.</p>
 <h3 style="margin-top:18px">Running it</h3><p>docker compose up, then open port 3000. No API keys are needed.</p></div></div>
 <div class="n">4</div></section>
@@ -71,7 +71,7 @@ table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4}td,th{t
 <tr><td><b>ANM</b></td><td>about 2 lakh</td><td>Gets red-flag calls and WhatsApp summaries, and sees flagged women by village with referral status.</td></tr>
 <tr><td><b>PHC doctor</b></td><td>25,000+ PHCs</td><td>Receives referrals earlier, with BP, symptoms and duration already written down.</td></tr>
 <tr><td><b>Pregnant women and families</b></td><td>about 2.5 crore births a year</td><td>Hear why they need to go to the hospital, in their own language.</td></tr></table>
-<p style="margin-top:22px">I want to start with one block of about 150 to 200 ASHAs near Bhopal, then one district of about 1,500 to 2,000. Later the same approach could work for Anganwadi workers and Community Health Officers.</p>
+<p style="margin-top:22px">We want to start with one block of about 150 to 200 ASHAs near Bhopal, then one district of about 1,500 to 2,000. Later the same approach could work for Anganwadi workers and Community Health Officers.</p>
 <p style="font:14px Arial,sans-serif;color:#9a9588">Numbers are approximate, from NHM and MoHFW public reports.</p>
 <div class="n">5</div></section>
 
@@ -88,14 +88,14 @@ table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4}td,th{t
 <table><tr><th style="width:20%">Part</th><th style="width:31%">Used now</th><th>Backup plan</th></tr>
 <tr><td>Speech to text</td><td>Chrome's built-in speech recognition, free</td><td>She can type instead. Later: Bhashini (government, free) or an open model like Whisper running on the phone.</td></tr>
 <tr><td>Spoken replies</td><td>The phone's own voices, free</td><td>Everything is also shown on screen. Bhashini or open-source Indian voices can replace it.</td></tr>
-<tr><td>Understanding the sentence</td><td>My own rule-based extractor, no AI model or key</td><td>Nothing to pay for. Later an AI model could help with messy speech, but only to fill fields, never to decide the flag.</td></tr>
-<tr><td>Danger-sign rules</td><td>My code, based on MoHFW guidelines</td><td>No outside service involved.</td></tr>
+<tr><td>Understanding the sentence</td><td>Our own rule-based extractor, no AI model or key</td><td>Nothing to pay for. Later an AI model could help with messy speech, but only to fill fields, never to decide the flag.</td></tr>
+<tr><td>Danger-sign rules</td><td>Our code, based on MoHFW guidelines</td><td>No outside service involved.</td></tr>
 <tr><td>Hosting</td><td>Static site on Vercel, or Docker</td><td>Any free static host works. Visits are saved on the phone.</td></tr></table>
-<p style="margin-top:18px;font-size:19px">Cost today is zero per ASHA. With paid speech and AI it would be roughly ₹5 to ₹15 per ASHA per month at about 10 visits a day; this is an estimate I still need to check against provider pricing.</p>
+<p style="margin-top:18px;font-size:19px">Cost today is zero per ASHA. With paid speech and AI it would be roughly ₹5 to ₹15 per ASHA per month at about 10 visits a day; this is an estimate we still need to check against provider pricing.</p>
 <div class="n">7</div></section>
 
 <section class="s"><div class="sec">4. Launch plan</div>
-<h2>How I plan to reach the first users and grow from there</h2>
+<h2>How we plan to reach the first users and grow from there</h2>
 <div class="cols3 small">
 <div><h3>Months 0 to 2</h3><ul>
 <li>Talk to 15 to 20 ASHAs and ANMs near Bhopal, through the monthly ANM meeting at one PHC</li>
@@ -114,7 +114,7 @@ table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4}td,th{t
 <div class="n">8</div></section>
 
 <section class="s"><div class="sec">Next steps</div>
-<h2>What I am looking for</h2>
+<h2>What we are looking for</h2>
 <ul><li>A PHC, NGO or district health office near Bhopal willing to run a small pilot</li>
 <li>A doctor or public health expert to review the danger-sign rules</li>
 <li>Advice from people who have worked with NHM or deployed tools for frontline workers</li></ul>
